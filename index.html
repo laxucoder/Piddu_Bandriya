@@ -1,765 +1,905 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080617">
-    <title>For My Bandriya ❤️</title>
-    <style>
-        :root {
-            --pink: #ff91bf;
-            --rose: #ffc0dc;
-            --lavender: #c4a8ff;
-            --muted: #b9aecf;
-            --night: #080617
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
-            margin: 0;
-            background: var(--night);
-            color: #fff7fc;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
-        }
-
-        body {
-            min-height: 100vh;
-            overflow-x: hidden;
-            background: radial-gradient(ellipse at 50% 4%, rgba(84, 40, 132, .34), transparent 43%), radial-gradient(ellipse at 50% 78%, rgba(89, 30, 88, .18), transparent 48%), linear-gradient(145deg, #080617 0%, #0b071b 52%, #05040d 100%)
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: .18;
-            background-image: radial-gradient(rgba(255, 255, 255, .8) .7px, transparent .8px);
-            background-size: 31px 31px;
-            mask-image: linear-gradient(to bottom, #000, transparent 88%)
-        }
-
-        #ambient,
-        #particles {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none
-        }
-
-        #ambient {
-            z-index: 0
-        }
-
-        #particles {
-            z-index: 1
-        }
-
-        #portrait {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none
-        }
-
-        .page {
-            position: relative;
-            z-index: 3;
-            width: min(1100px, calc(100% - 42px));
-            min-height: 100vh;
-            margin: 0 auto;
-            padding: 26px 0 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            opacity: 0;
-            transform: translateY(14px);
-            transition: opacity 1s ease, transform 1s ease;
-            pointer-events: none
-        }
-
-        body.unlocked .page {
-            opacity: 1;
-            transform: none;
-            pointer-events: auto
-        }
-
-        .topline {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            color: #d6c7e9;
-            font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
-            letter-spacing: .17em;
-            text-transform: uppercase
-        }
-
-        .live-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            margin-right: 8px;
-            border-radius: 50%;
-            background: #ff8cba;
-            box-shadow: 0 0 12px #ff8cba
-        }
-
-        .hero {
-            text-align: center;
-            padding: clamp(35px, 6vh, 62px) 10px 24px
-        }
-
-        .eyebrow {
-            margin-bottom: 13px;
-            color: #dca9d1;
-            font-size: 10px;
-            letter-spacing: .3em;
-            text-transform: uppercase
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(38px, 6.2vw, 72px);
-            line-height: .99;
-            font-weight: 720;
-            letter-spacing: -.055em
-        }
-
-        h1 span {
-            color: transparent;
-            background: linear-gradient(95deg, #fff2fa 4%, #ff9ecb 48%, #c3a5ff 94%);
-            -webkit-background-clip: text;
-            background-clip: text
-        }
-
-        .script {
-            margin-top: 13px;
-            color: #ffc0dc;
-            font-family: "Brush Script MT", "Segoe Script", cursive;
-            font-size: clamp(23px, 3.2vw, 34px);
-            font-style: italic;
-            text-shadow: 0 0 24px rgba(255, 126, 190, .2)
-        }
-
-        .intro {
-            margin: 12px 0 0;
-            color: var(--muted);
-            font-size: 13px;
-            letter-spacing: .01em
-        }
-
-        .portrait-shell {
-            width: min(880px, 100%);
-            margin: 10px auto 0;
-            overflow: hidden;
-            border: 1px solid rgba(255, 174, 215, .22);
-            border-radius: 23px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018));
-            box-shadow: 0 24px 85px rgba(0, 0, 0, .42), 0 0 65px rgba(179, 91, 192, .13), inset 0 1px rgba(255, 255, 255, .05);
-            backdrop-filter: blur(14px)
-        }
-
-        .window-bar {
-            height: 43px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 17px;
-            border-bottom: 1px solid rgba(255, 255, 255, .09);
-            color: #cfc2df;
-            font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
-            letter-spacing: .12em;
-            text-transform: uppercase
-        }
-
-        .window-dots {
-            display: flex;
-            gap: 6px
-        }
-
-        .window-dots i {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #ff7da9
-        }
-
-        .window-dots i:nth-child(2) {
-            background: #ffc36f
-        }
-
-        .window-dots i:nth-child(3) {
-            background: #7cdbb4
-        }
-
-        .portrait-stage {
-            position: relative;
-            height: min(58vh, 570px);
-            min-height: 330px;
-            overflow: hidden;
-            background: radial-gradient(ellipse at 50% 47%, rgba(105, 49, 126, .2), transparent 59%), linear-gradient(180deg, rgba(3, 3, 13, .65), rgba(7, 5, 20, .92))
-        }
-
-        .portrait-stage::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255, 165, 211, .025) 4px);
-            mix-blend-mode: screen
-        }
-
-        .statusline {
-            min-height: 37px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 0 16px;
-            border-top: 1px solid rgba(255, 255, 255, .08);
-            color: #efa3c7;
-            font: 10px ui-monospace, SFMono-Regular, Menlo, monospace
-        }
-
-        .quote {
-            margin: 25px 12px 0;
-            color: #e3d5e9;
-            text-align: center;
-            font: italic clamp(18px, 2.4vw, 25px)/1.55 Georgia, serif
-        }
-
-        .quote span {
-            color: #ff91bd
-        }
-
-        .footer {
-            margin-top: 20px;
-            color: #8c809f;
-            font: 9px ui-monospace, SFMono-Regular, Menlo, monospace;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-            text-align: center
-        }
-
-        .gate {
-            position: fixed;
-            z-index: 10;
-            inset: 0;
-            display: grid;
-            place-items: center;
-            padding: 22px;
-            background: radial-gradient(ellipse at 50% 40%, rgba(94, 43, 128, .28), transparent 48%), rgba(5, 3, 16, .97);
-            transition: opacity .9s ease, visibility .9s ease
-        }
-
-        .gate.closed {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none
-        }
-
-        .gate-card {
-            width: min(390px, 100%);
-            padding: 40px 30px 32px;
-            text-align: center;
-            border: 1px solid rgba(255, 160, 207, .2);
-            border-radius: 25px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018));
-            box-shadow: 0 25px 90px rgba(0, 0, 0, .55), 0 0 60px rgba(188, 94, 190, .09);
-            backdrop-filter: blur(18px);
-            animation: card-in .9s cubic-bezier(.2, .8, .2, 1) both
-        }
-
-        @keyframes card-in {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(.97)
-            }
-
-            to {
-                opacity: 1;
-                transform: none
-            }
-        }
-
-        .gate-heart {
-            color: var(--pink);
-            font-size: 46px;
-            line-height: 1;
-            text-shadow: 0 0 25px rgba(255, 104, 174, .7);
-            animation: heartbeat 1.8s ease-in-out infinite
-        }
-
-        @keyframes heartbeat {
-
-            0%,
-            100% {
-                transform: scale(1)
-            }
-
-            12%,
-            36% {
-                transform: scale(1.12)
-            }
-
-            24%,
-            48% {
-                transform: scale(1)
-            }
-        }
-
-        .gate-card h2 {
-            margin: 17px 0 8px;
-            font-size: 37px;
-            letter-spacing: -.05em
-        }
-
-        .gate-script {
-            color: #ffc0dc;
-            font: italic 26px "Brush Script MT", "Segoe Script", cursive
-        }
-
-        .gate-copy {
-            max-width: 280px;
-            margin: 19px auto 23px;
-            color: #bcb3d1;
-            font-size: 13px;
-            line-height: 1.7
-        }
-
-        input {
-            width: 100%;
-            padding: 15px 16px;
-            border: 1px solid rgba(230, 177, 213, .34);
-            border-radius: 13px;
-            outline: none;
-            background: #090617;
-            color: #fff;
-            text-align: center;
-            font: inherit;
-            letter-spacing: .12em
-        }
-
-        input:focus {
-            border-color: var(--pink);
-            box-shadow: 0 0 0 4px rgba(255, 143, 189, .12)
-        }
-
-        button {
-            width: 100%;
-            margin-top: 13px;
-            padding: 14px 20px;
-            border: 0;
-            border-radius: 999px;
-            background: linear-gradient(100deg, #ff639f, #9875ff);
-            box-shadow: 0 10px 30px rgba(228, 78, 155, .28);
-            color: #fff;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 700
-        }
-
-        #error {
-            min-height: 18px;
-            margin-top: 11px;
-            color: #ff9cbd;
-            font-size: 12px
-        }
-
-        #sourcePhoto {
-            display: none
-        }
-
-        @media(max-width:650px) {
-            .page {
-                width: calc(100% - 24px);
-                padding-top: 17px
-            }
-
-            .topline {
-                font-size: 8px;
-                letter-spacing: .1em
-            }
-
-            .hero {
-                padding: 37px 4px 19px
-            }
-
-            .intro {
-                font-size: 11px
-            }
-
-            .portrait-shell {
-                border-radius: 17px
-            }
-
-            .window-bar {
-                height: 38px;
-                padding: 0 12px;
-                font-size: 9px
-            }
-
-            .portrait-stage {
-                height: 56vh;
-                min-height: 300px
-            }
-
-            .statusline {
-                font-size: 8px;
-                padding: 0 10px
-            }
-
-            .quote {
-                margin-top: 19px
-            }
-
-            .footer {
-                margin-top: 14px
-            }
-        }
-
-        @media(max-height:760px) and (min-width:651px) {
-            .hero {
-                padding-top: 28px;
-                padding-bottom: 15px
-            }
-
-            .portrait-stage {
-                height: 48vh;
-                min-height: 280px
-            }
-
-            .quote {
-                margin-top: 17px
-            }
-
-            .footer {
-                margin-top: 12px
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080617">
+
+<title>For My Bandriya ❤️</title>
+
+<style>
+:root {
+    --pink:#ff91bf;
+    --rose:#ffc0dc;
+    --lavender:#c4a8ff;
+    --muted:#b9aecf;
+    --night:#080617;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+    margin:0;
+    width:100%;
+    min-height:100%;
+    background:var(--night);
+    color:#fff7fc;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+      radial-gradient(ellipse at 50% 4%,rgba(84,40,132,.34),transparent 43%),
+      radial-gradient(ellipse at 50% 78%,rgba(89,30,88,.18),transparent 48%),
+      linear-gradient(145deg,#080617,#0b071b 52%,#05040d);
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.18;
+    background-image:radial-gradient(rgba(255,255,255,.8) .7px,transparent .8px);
+    background-size:31px 31px;
+}
+
+#ambient,#particles {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+#ambient { z-index:0; }
+#particles { z-index:1; }
+
+.page {
+    position:relative;
+    z-index:3;
+    width:min(1100px,calc(100% - 42px));
+    min-height:100vh;
+    margin:auto;
+    padding:26px 0 28px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(14px);
+    transition:1s ease;
+    pointer-events:none;
+}
+
+body.unlocked .page {
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+}
+
+.topline {
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    color:#d6c7e9;
+    font:10px monospace;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+}
+
+.live-dot {
+    display:inline-block;
+    width:7px;
+    height:7px;
+    margin-right:8px;
+    border-radius:50%;
+    background:#ff8cba;
+    box-shadow:0 0 12px #ff8cba;
+}
+
+.hero {
+    text-align:center;
+    padding:clamp(35px,6vh,62px) 10px 24px;
+}
+
+.eyebrow {
+    margin-bottom:13px;
+    color:#dca9d1;
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+}
+
+h1 {
+    margin:0;
+    font-size:clamp(38px,6.2vw,72px);
+    line-height:.99;
+    font-weight:720;
+    letter-spacing:-.055em;
+}
+
+h1 span {
+    color:transparent;
+    background:linear-gradient(95deg,#fff2fa,#ff9ecb 48%,#c3a5ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+}
+
+.script {
+    margin-top:13px;
+    color:var(--rose);
+    font-family:"Brush Script MT","Segoe Script",cursive;
+    font-size:clamp(23px,3.2vw,34px);
+    font-style:italic;
+}
+
+.intro {
+    margin:12px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.portrait-shell {
+    width:min(880px,100%);
+    margin:10px auto 0;
+    overflow:hidden;
+    border:1px solid rgba(255,174,215,.22);
+    border-radius:23px;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+    box-shadow:0 24px 85px rgba(0,0,0,.42),
+               0 0 65px rgba(179,91,192,.13);
+    backdrop-filter:blur(14px);
+}
+
+.window-bar {
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 17px;
+    border-bottom:1px solid rgba(255,255,255,.09);
+    color:#cfc2df;
+    font:10px monospace;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    position:relative;
+    z-index:2;
+    background:rgba(20,13,32,.8);
+}
+
+.window-dots {
+    display:flex;
+    gap:6px;
+}
+
+.window-dots i {
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#ff7da9;
+}
+
+.window-dots i:nth-child(2) { background:#ffc36f; }
+.window-dots i:nth-child(3) { background:#7cdbb4; }
+
+.portrait-stage {
+    position:relative;
+    height:min(58vh,570px);
+    min-height:330px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 47%,rgba(105,49,126,.2),transparent 59%),
+      linear-gradient(180deg,rgba(3,3,13,.65),rgba(7,5,20,.92));
+}
+
+#portrait {
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.statusline {
+    min-height:37px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:0 16px;
+    border-top:1px solid rgba(255,255,255,.08);
+    color:#efa3c7;
+    font:10px monospace;
+}
+
+.quote {
+    margin:25px 12px 0;
+    color:#e3d5e9;
+    text-align:center;
+    font:italic clamp(18px,2.4vw,25px)/1.55 Georgia,serif;
+}
+
+.quote span { color:var(--pink); }
+
+.footer {
+    margin-top:20px;
+    color:#8c809f;
+    font:9px monospace;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    text-align:center;
+}
+
+/* PASSWORD SCREEN */
+
+.gate {
+    position:fixed;
+    z-index:10;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding:22px;
+    background:
+      radial-gradient(ellipse at 50% 40%,rgba(94,43,128,.28),transparent 48%),
+      rgba(5,3,16,.97);
+    transition:opacity .9s ease,visibility .9s ease;
+}
+
+.gate.closed {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.gate-card {
+    width:min(390px,100%);
+    padding:40px 30px 32px;
+    text-align:center;
+    border:1px solid rgba(255,160,207,.2);
+    border-radius:25px;
+    background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+    box-shadow:0 25px 90px rgba(0,0,0,.55),
+               0 0 60px rgba(188,94,190,.09);
+    backdrop-filter:blur(18px);
+    animation:card-in .9s ease both;
+}
+
+@keyframes card-in {
+    from { opacity:0;transform:translateY(20px) scale(.97); }
+    to { opacity:1;transform:none; }
+}
+
+.gate-heart {
+    color:var(--pink);
+    font-size:46px;
+    animation:heartbeat 1.8s infinite;
+    text-shadow:0 0 25px rgba(255,104,174,.7);
+}
+
+@keyframes heartbeat {
+    0%,100% { transform:scale(1); }
+    12%,36% { transform:scale(1.12); }
+    24%,48% { transform:scale(1); }
+}
+
+.gate-card h2 {
+    margin:17px 0 8px;
+    font-size:37px;
+    letter-spacing:-.05em;
+}
+
+.gate-script {
+    color:var(--rose);
+    font:italic 26px "Brush Script MT","Segoe Script",cursive;
+}
+
+.gate-copy {
+    max-width:280px;
+    margin:19px auto 23px;
+    color:#bcb3d1;
+    font-size:13px;
+    line-height:1.7;
+}
+
+input {
+    width:100%;
+    padding:15px 16px;
+    border:1px solid rgba(230,177,213,.34);
+    border-radius:13px;
+    outline:none;
+    background:#090617;
+    color:white;
+    text-align:center;
+    font:inherit;
+    letter-spacing:.12em;
+}
+
+input:focus {
+    border-color:var(--pink);
+    box-shadow:0 0 0 4px rgba(255,143,189,.12);
+}
+
+button {
+    width:100%;
+    margin-top:13px;
+    padding:14px 20px;
+    border:0;
+    border-radius:999px;
+    background:linear-gradient(100deg,#ff639f,#9875ff);
+    box-shadow:0 10px 30px rgba(228,78,155,.28);
+    color:white;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+}
+
+#error {
+    min-height:18px;
+    margin-top:11px;
+    color:#ff9cbd;
+    font-size:12px;
+}
+
+#sourcePhoto { display:none; }
+
+@media(max-width:650px) {
+    .page {
+        width:calc(100% - 24px);
+        padding-top:17px;
+    }
+
+    .topline {
+        font-size:8px;
+        letter-spacing:.1em;
+    }
+
+    .hero { padding:37px 4px 19px; }
+    .intro { font-size:11px; }
+    .portrait-shell { border-radius:17px; }
+
+    .window-bar {
+        height:38px;
+        padding:0 12px;
+        font-size:9px;
+    }
+
+    .portrait-stage {
+        height:56vh;
+        min-height:300px;
+    }
+
+    .statusline {
+        font-size:8px;
+        padding:0 10px;
+    }
+
+    .quote { margin-top:19px; }
+    .footer { margin-top:14px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
 </head>
 
 <body>
-    <canvas id="ambient"></canvas><canvas id="particles"></canvas>
-    <main class="page">
-        <div class="topline"><span><i class="live-dot"></i>a little digital World</span><span>made with ♥️ &amp;
-                code</span></div>
-        <header class="hero">
-            <div class="eyebrow">somewhere between logic &amp; love</div>
-            <h1>For My<br><span>Bandriya</span> ❤️</h1>
-            <div class="script">every little detail feels like magic</div>
-            <p class="intro">A thousand tiny characters, coming together for one beautiful person.</p>
-        </header>
-        <section class="portrait-shell">
-            <div class="window-bar"><span>01 / the one &amp; only</span><span
-                    class="window-dots"><i></i><i></i><i></i></span></div>
-            <div class="portrait-stage" id="portraitStage"><canvas id="portrait"></canvas></div>
-            <div class="statusline"><span>is myFavouritePerson = "you";</span><span>// always true ♥️</span></div>
-        </section>
-        <p class="quote">“If I could choose one view to keep forever,<br><span>it would always be you.</span>”</p>
-        <div class="footer">a small world, built with Love for my Honey</div>
-    </main>
-    <section class="gate" id="gate">
-        <form class="gate-card" id="loginForm">
-            <div class="gate-heart">♡</div>
-            <div class="eyebrow">a little secret place</div>
-            <h2>Only for you</h2>
-            <div class="gate-script">because you're special ♥️</div>
-            <p class="gate-copy">Enter the secret password
-            </p>
-            <input id="password" type="password" placeholder="Enter the secret password" autocomplete="off"
-                aria-label="Password">
-            <button type="submit">Unlock my little world&nbsp; ✨</button>
-            <div id="error" aria-live="polite"></div>
-        </form>
+
+<canvas id="ambient"></canvas>
+<canvas id="particles"></canvas>
+
+<main class="page">
+
+    <div class="topline">
+        <span><i class="live-dot"></i>A Little Digital World</span>
+        <span>Made with ♥ & Code</span>
+    </div>
+
+    <header class="hero">
+        <div class="eyebrow">Somewhere Between Logic & Love</div>
+
+        <h1>For My<br><span>Bandriya</span> ❤️</h1>
+
+        <div class="script">
+            every little detail feels like magic
+        </div>
+
+        <p class="intro">
+            A thousand tiny characters, coming together for one beautiful person.
+        </p>
+    </header>
+
+    <section class="portrait-shell">
+
+        <div class="window-bar">
+            <span>01 / The One & Only</span>
+
+            <span class="window-dots">
+                <i></i><i></i><i></i>
+            </span>
+        </div>
+
+        <div class="portrait-stage" id="portraitStage">
+            <canvas id="portrait"></canvas>
+        </div>
+
+        <div class="statusline">
+            <span>const myFavouritePerson = "you";</span>
+            <span>// always true ♥</span>
+        </div>
+
     </section>
-    <img id="sourcePhoto" src="bandriya.jpg" alt="Bandriya">
 
-    <script>
-        "use strict";
+    <p class="quote">
+        "If I could choose one view to keep forever,<br>
+        <span>it would always be you.</span>"
+    </p>
 
-        const PASSWORD = "Honey@#1001";
-       const PHOTO_FILE = "Bandriya.jpg";
+    <div class="footer">
+        A Small World, Built with Love for My Honey ❤️
+    </div>
 
-        const gate = document.getElementById("gate");
-        const loginForm = document.getElementById("loginForm");
-        const passwordInput = document.getElementById("password");
-        const errorBox = document.getElementById("error");
-        const sourcePhoto = document.getElementById("sourcePhoto");
+</main>
 
-        const ambientCanvas = document.getElementById("ambient");
-        const particleCanvas = document.getElementById("particles");
-        const portraitCanvas = document.getElementById("portrait");
-        const ambientContext = ambientCanvas.getContext("2d");
-        const particleContext = particleCanvas.getContext("2d");
-        const portraitContext = portraitCanvas.getContext("2d");
+<!-- PASSWORD GATE -->
 
-        const codeCharacters = "01{}[]<>/\\\\=+-_*&%$#@ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        const portraitCharacters = " .,:;irsXA253hMHGS#9B&@";
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<section class="gate" id="gate">
 
-        let photoLoaded = false;
-        let unlocked = false;
-        let animationFrame = 0;
-        let animationStart = 0;
-        let portraitPoints = [];
-        let driftingCode = [];
-        let stars = [];
-        let pointerX = 0;
-        let pointerY = 0;
+    <form class="gate-card" id="loginForm">
 
-        function setCanvasSize(canvas, context) {
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.round(window.innerWidth * ratio);
-            canvas.height = Math.round(window.innerHeight * ratio);
-            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        <div class="gate-heart">♡</div>
+
+        <div class="eyebrow">A Little Secret Place</div>
+
+        <h2>Only for you</h2>
+
+        <div class="gate-script">
+            because you're special ♥️
+        </div>
+
+        <p class="gate-copy">
+            Some things are meant for one person only.
+            Enter the little secret to open this page.
+        </p>
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Enter the secret password"
+            autocomplete="off"
+            aria-label="Password"
+            required
+        >
+
+        <button type="submit">
+            Unlock my little world ✨
+        </button>
+
+        <div id="error" aria-live="polite"></div>
+
+    </form>
+
+</section>
+
+<!-- IMPORTANT: Exact image filename -->
+
+<img id="sourcePhoto" src="./Bandriya.jpg" alt="Bandriya">
+
+<script>
+"use strict";
+
+/* SETTINGS */
+
+const PASSWORD = "Honey@#1001";
+
+const gate = document.getElementById("gate");
+const loginForm = document.getElementById("loginForm");
+const passwordInput = document.getElementById("password");
+const errorBox = document.getElementById("error");
+
+const sourcePhoto = document.getElementById("sourcePhoto");
+
+const ambientCanvas = document.getElementById("ambient");
+const particleCanvas = document.getElementById("particles");
+const portraitCanvas = document.getElementById("portrait");
+
+const ambientContext = ambientCanvas.getContext("2d");
+const particleContext = particleCanvas.getContext("2d");
+const portraitContext = portraitCanvas.getContext("2d");
+
+const codeCharacters =
+"01{}[]<>/\\\\=+-_*&%$#@ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const portraitCharacters =
+" .,:;irsXA253hMHGS#9B&@";
+
+const reducedMotion =
+window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let photoLoaded = false;
+let unlocked = false;
+let animationStart = 0;
+
+let portraitPoints = [];
+let driftingCode = [];
+let stars = [];
+let particles = [];
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+
+function setCanvasSize(canvas, context) {
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function setPortraitSize() {
+
+    const stage = document.getElementById("portraitStage");
+    const rect = stage.getBoundingClientRect();
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    portraitCanvas.width = Math.max(1, Math.round(rect.width * ratio));
+    portraitCanvas.height = Math.max(1, Math.round(rect.height * ratio));
+
+    portraitContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function createStars() {
+
+    stars = Array.from({length:85}, () => ({
+        x:Math.random()*width,
+        y:Math.random()*height,
+        radius:Math.random()*1.2+.25,
+        alpha:Math.random()*.45+.1,
+        phase:Math.random()*Math.PI*2
+    }));
+}
+
+function createDriftingCode() {
+
+    driftingCode = Array.from({length:125}, () => ({
+        x:Math.random()*width,
+        y:Math.random()*height,
+        speed:.12+Math.random()*.55,
+        size:8+Math.random()*5,
+        char:codeCharacters[
+            Math.floor(Math.random()*codeCharacters.length)
+        ],
+        alpha:.08+Math.random()*.2,
+        phase:Math.random()*Math.PI*2
+    }));
+}
+
+function preparePortrait() {
+
+    if (!photoLoaded) return;
+
+    const stage = document.getElementById("portraitStage");
+
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
+
+    const maxWidth = Math.min(stageWidth*.86,820);
+    const maxHeight = stageHeight*.88;
+
+    const scale = Math.min(
+        maxWidth/sourcePhoto.naturalWidth,
+        maxHeight/sourcePhoto.naturalHeight
+    );
+
+    const imgWidth = Math.max(
+        1,Math.round(sourcePhoto.naturalWidth*scale)
+    );
+
+    const imgHeight = Math.max(
+        1,Math.round(sourcePhoto.naturalHeight*scale)
+    );
+
+    const buffer = document.createElement("canvas");
+
+    buffer.width = imgWidth;
+    buffer.height = imgHeight;
+
+    const bufferContext = buffer.getContext("2d",{
+        willReadFrequently:true
+    });
+
+    bufferContext.drawImage(
+        sourcePhoto,0,0,imgWidth,imgHeight
+    );
+
+    const pixels = bufferContext.getImageData(
+        0,0,imgWidth,imgHeight
+    ).data;
+
+    const step = window.innerWidth < 600 ? 5 : 4;
+
+    const left = (stageWidth-imgWidth)/2;
+    const top = (stageHeight-imgHeight)/2;
+
+    const points = [];
+
+    for(let y=0;y<imgHeight;y+=step) {
+
+        for(let x=0;x<imgWidth;x+=step) {
+
+            const index = (y*imgWidth+x)*4;
+
+            if(pixels[index+3]<35) continue;
+
+            const red = pixels[index];
+            const green = pixels[index+1];
+            const blue = pixels[index+2];
+
+            const brightness = (
+                red*.299+green*.587+blue*.114
+            )/255;
+
+            const angle = Math.random()*Math.PI*2;
+
+            const distance =
+                Math.max(stageWidth,stageHeight)*
+                (.5+Math.random()*.7);
+
+            points.push({
+
+                x:left+x,
+                y:top+y,
+
+                red,
+                green,
+                blue,
+                brightness,
+
+                character:portraitCharacters[
+                    Math.min(
+                        portraitCharacters.length-1,
+                        Math.floor(
+                            brightness*(portraitCharacters.length-1)
+                        )
+                    )
+                ],
+
+                fromX:left+x+Math.cos(angle)*distance,
+                fromY:top+y+Math.sin(angle)*distance,
+
+                delay:Math.random()*.42,
+                phase:Math.random()*Math.PI*2
+            });
+        }
+    }
+
+    portraitPoints = points;
+
+    createDriftingCode();
+}
+
+function easeOut(value) {
+    return 1-Math.pow(1-value,3);
+}
+
+function drawAmbient(time) {
+
+    ambientContext.clearRect(0,0,width,height);
+
+    stars.forEach(star => {
+
+        const alpha = star.alpha*
+            (.65+.35*Math.sin(time*.001+star.phase));
+
+        ambientContext.beginPath();
+
+        ambientContext.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI*2
+        );
+
+        ambientContext.fillStyle =
+            `rgba(255,190,225,${alpha})`;
+
+        ambientContext.fill();
+    });
+}
+
+function drawParticles() {
+
+    particleContext.clearRect(0,0,width,height);
+
+    driftingCode.forEach(item => {
+
+        item.y += item.speed;
+
+        if(item.y>height) {
+            item.y = -20;
+            item.x = Math.random()*width;
         }
 
-        function setPortraitCanvasSize() {
-            const stage = document.getElementById("portraitStage");
-            const rect = stage.getBoundingClientRect();
-            const ratio = Math.min(window.devicePixelRatio || 1, 2);
-            portraitCanvas.width = Math.max(1, Math.round(rect.width * ratio));
-            portraitCanvas.height = Math.max(1, Math.round(rect.height * ratio));
-            portraitContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-        }
+        particleContext.font = `${item.size}px monospace`;
 
-        function resizeAll() {
-            setCanvasSize(ambientCanvas, ambientContext);
-            setCanvasSize(particleCanvas, particleContext);
-            setPortraitCanvasSize();
-            createStars();
-            if (photoLoaded) preparePortrait();
-        }
+        particleContext.fillStyle =
+            `rgba(255,145,191,${item.alpha})`;
 
-        function createStars() {
-            stars = Array.from({ length: 85 }, () => ({
-                x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-                radius: Math.random() * 1.2 + .25, alpha: Math.random() * .45 + .1,
-                phase: Math.random() * Math.PI * 2
-            }));
-        }
+        particleContext.fillText(
+            item.char,
+            item.x,
+            item.y
+        );
+    });
+}
 
-        function createDriftingCode() {
-            driftingCode = Array.from({ length: 125 }, () => ({
-                x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-                speed: .12 + Math.random() * .55, size: 8 + Math.random() * 5,
-                char: codeCharacters[Math.floor(Math.random() * codeCharacters.length)],
-                alpha: .08 + Math.random() * .2, phase: Math.random() * Math.PI * 2
-            }));
-        }
+function drawPortrait(time) {
 
-        function preparePortrait() {
-            if (!photoLoaded) return;
+    const stage = document.getElementById("portraitStage");
 
-            const stage = document.getElementById("portraitStage");
-            const stageWidth = stage.clientWidth;
-            const stageHeight = stage.clientHeight;
-            const maxWidth = Math.min(stageWidth * .86, 820);
-            const maxHeight = stageHeight * .88;
-            const scale = Math.min(maxWidth / sourcePhoto.naturalWidth, maxHeight / sourcePhoto.naturalHeight);
-            const width = Math.max(1, Math.round(sourcePhoto.naturalWidth * scale));
-            const height = Math.max(1, Math.round(sourcePhoto.naturalHeight * scale));
+    const stageWidth = stage.clientWidth;
+    const stageHeight = stage.clientHeight;
 
-            const buffer = document.createElement("canvas");
-            buffer.width = width; buffer.height = height;
-            const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
-            bufferContext.drawImage(sourcePhoto, 0, 0, width, height);
+    portraitContext.clearRect(
+        0,0,stageWidth,stageHeight
+    );
 
-            const pixels = bufferContext.getImageData(0, 0, width, height).data;
-            const step = innerWidth < 600 ? 5 : 4;
-            const left = (stageWidth - width) / 2;
-            const top = (stageHeight - height) / 2;
-            const points = [];
+    if(!photoLoaded) {
 
-            for (let y = 0; y < height; y += step) {
-                for (let x = 0; x < width; x += step) {
-                    const index = (y * width + x) * 4;
-                    if (pixels[index + 3] < 35) continue;
-                    const red = pixels[index], green = pixels[index + 1], blue = pixels[index + 2];
-                    const brightness = (red * .299 + green * .587 + blue * .114) / 255;
-                    const angle = Math.random() * Math.PI * 2;
-                    const distance = Math.max(innerWidth, innerHeight) * (.5 + Math.random() * .7);
-                    points.push({
-                        x: left + x, y: top + y, red, green, blue, brightness,
-                        character: portraitCharacters[Math.min(portraitCharacters.length - 1, Math.floor(brightness * (portraitCharacters.length - 1)))],
-                        fromX: left + x + Math.cos(angle) * distance,
-                        fromY: top + y + Math.sin(angle) * distance,
-                        delay: Math.random() * .42, phase: Math.random() * Math.PI * 2
-                    });
-                }
-            }
+        portraitContext.fillStyle = "#c4a8ff";
+        portraitContext.textAlign = "center";
+        portraitContext.font = "13px monospace";
 
-            for (let i = points.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [points[i], points[j]] = [points[j], points[i]];
-            }
-            portraitPoints = points;
-            createDriftingCode();
-        }
+        portraitContext.fillText(
+            "Waiting for our favourite picture ♥",
+            stageWidth/2,
+            stageHeight/2
+        );
 
-        function easeOut(value) {
-            return 1 - Math.pow(1 - value, 3);
-        }
+        return;
+    }
 
-        function drawAmbient(time) {
-            ambientContext.clearRect(0, 0, innerWidth, innerHeight);
-            for (const star of stars) {
-                const alpha = star.alpha * (.72 + Math.sin(time * .001 + star.phase) * .28);
-                ambientContext.fillStyle = `rgba(255,204,232,${alpha})`;
-                ambientContext.beginPath();
-                ambientContext.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ambientContext.fill();
-            }
-        }
+    const elapsed = Math.max(0,(time-animationStart)/1000);
 
-        function drawDriftingCode(time, progress) {
-            particleContext.clearRect(0, 0, innerWidth, innerHeight);
-            if (!unlocked) return;
-            particleContext.textAlign = "center";
-            particleContext.textBaseline = "middle";
-            for (const item of driftingCode) {
-                const y = (item.y - time * item.speed * .035 + innerHeight * 2) % innerHeight;
-                const x = item.x + Math.sin(time * .0006 + item.phase) * 13;
-                const fade = progress < .8 ? 1 : Math.max(.15, 1 - (progress - .8) * 1.5);
-                particleContext.font = `${item.size}px ui-monospace,monospace`;
-                particleContext.fillStyle = `rgba(255,145,194,${item.alpha * fade})`;
-                particleContext.fillText(item.char, x, y);
-            }
-        }
+    portraitPoints.forEach(point => {
 
-        function drawPortrait(time, progress) {
-            const stage = document.getElementById("portraitStage");
-            const stageWidth = stage.clientWidth;
-            const stageHeight = stage.clientHeight;
-            portraitContext.clearRect(0, 0, stageWidth, stageHeight);
-            if (!portraitPoints.length || !unlocked) return;
+        const progress = Math.max(
+            0,
+            Math.min(1,(elapsed-point.delay)/1.7)
+        );
 
-            const visibleCount = Math.floor(portraitPoints.length * Math.min(1, progress * 1.25));
-            const breathing = 1 + Math.sin(time * .001) * .004;
-            const offsetX = pointerX * 5, offsetY = pointerY * 5;
+        const eased = easeOut(progress);
 
-            portraitContext.save();
-            portraitContext.translate(stageWidth / 2 + offsetX, stageHeight / 2 + offsetY);
-            portraitContext.scale(breathing, breathing);
-            portraitContext.translate(-stageWidth / 2, -stageHeight / 2);
-            portraitContext.textAlign = "center";
-            portraitContext.textBaseline = "middle";
+        const x = point.fromX+
+            (point.x-point.fromX)*eased;
 
-            for (let i = 0; i < visibleCount; i++) {
-                const point = portraitPoints[i];
-                const localProgress = Math.max(0, Math.min(1, (progress - point.delay) / (1 - point.delay)));
-                const amount = easeOut(localProgress);
-                const x = point.fromX + (point.x - point.fromX) * amount;
-                const y = point.fromY + (point.y - point.fromY) * amount;
-                const drift = (1 - amount) * Math.sin(time * .002 + point.phase) * 12;
+        const y = point.fromY+
+            (point.y-point.fromY)*eased;
 
-                if (amount < .96) {
-                    portraitContext.font = "9px ui-monospace,monospace";
-                    portraitContext.fillStyle = `rgba(255,155,213,${(1 - amount) * .75})`;
-                    portraitContext.fillText(codeCharacters[Math.floor((i + time * .018) % codeCharacters.length)], x + drift, y - drift);
-                }
+        const pulse = 1+
+            Math.sin(time*.002+point.phase)*.08;
 
-                const shimmer = .9 + Math.sin(time * .0016 + point.phase) * .1;
-                portraitContext.font = innerWidth < 600 ? "7px ui-monospace,monospace" : "8px ui-monospace,monospace";
-                portraitContext.fillStyle = `rgba(${Math.min(255, point.red + 18)},${Math.min(255, point.green + 14)},${Math.min(255, point.blue + 27)},${(.62 + point.brightness * .38) * shimmer})`;
-                portraitContext.shadowColor = "rgba(255,128,190,.4)";
-                portraitContext.shadowBlur = point.brightness > .5 ? 3 : 0;
-                portraitContext.fillText(point.character, point.x, point.y);
-            }
-            portraitContext.restore();
-            portraitContext.shadowBlur = 0;
-        }
+        const alpha = Math.max(.2,progress);
 
-        function animate(time) {
-            const elapsed = time - animationStart;
-            const progress = reducedMotion ? 1 : Math.min(1, elapsed / 4200);
-            drawAmbient(time);
-            drawDriftingCode(time, progress);
-            drawPortrait(time, progress);
-            animationFrame = requestAnimationFrame(animate);
-        }
+        portraitContext.font =
+            `${(5.5+point.brightness*3)*pulse}px monospace`;
 
-        function unlock() {
-            unlocked = true;
-            document.body.classList.add("unlocked");
-            gate.classList.add("closed");
-            animationStart = performance.now();
-            cancelAnimationFrame(animationFrame);
-            animationFrame = requestAnimationFrame(animate);
-        }
+        portraitContext.fillStyle =
+            `rgba(${point.red},${point.green},${point.blue},${alpha})`;
 
-        loginForm.addEventListener("submit", event => {
-            event.preventDefault();
-            if (passwordInput.value === PASSWORD) {
-                errorBox.textContent = "";
-                unlock();
-            } else {
-                errorBox.textContent = "Not quite. Try again ♥️";
-                passwordInput.value = "";
-                const card = document.querySelector(".gate-card");
-                card.animate(
-                    [{ transform: "translateX(0)" }, { transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, { transform: "translateX(0)" }],
-                    { duration: 260 }
-                );
-            }
-        });
+        portraitContext.fillText(
+            point.character,
+            x,
+            y
+        );
+    });
+}
 
-        sourcePhoto.addEventListener("load", () => {
-            photoLoaded = true;
+function animate(time) {
+
+    drawAmbient(time);
+    drawParticles();
+    drawPortrait(time);
+
+    requestAnimationFrame(animate);
+}
+
+/* PASSWORD CHECK */
+
+loginForm.addEventListener("submit",function(event) {
+
+    event.preventDefault();
+
+    if(passwordInput.value===PASSWORD) {
+
+        unlocked = true;
+
+        errorBox.textContent = "";
+
+        gate.classList.add("closed");
+
+        document.body.classList.add("unlocked");
+
+        animationStart = performance.now();
+
+        if(photoLoaded) {
             preparePortrait();
-            if (unlocked) {
-                cancelAnimationFrame(animationFrame);
-                animationStart = performance.now();
-                animationFrame = requestAnimationFrame(animate);
-            }
-        });
-
-        sourcePhoto.addEventListener("error", () => {
-            errorBox.textContent = `Photo not found. Add ${PHOTO_FILE} beside index.html.`;
-        });
-
-        window.addEventListener("pointermove", event => {
-            pointerX = (event.clientX / innerWidth - .5) * 2;
-            pointerY = (event.clientY / innerHeight - .5) * 2;
-        });
-        window.addEventListener("pointerleave", () => {
-            pointerX = 0; pointerY = 0;
-        });
-        window.addEventListener("resize", resizeAll);
-
-        if ("ResizeObserver" in window) {
-            new ResizeObserver(() => {
-                setPortraitCanvasSize();
-                if (photoLoaded) preparePortrait();
-            }).observe(document.getElementById("portraitStage"));
         }
 
-        resizeAll();
-    </script>
-</body>
+    } else {
 
+        errorBox.textContent =
+            "Oops! That's not our little secret. Try again ❤️";
+
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+});
+
+/* PHOTO LOADING */
+
+sourcePhoto.addEventListener("load",function() {
+
+    photoLoaded = true;
+
+    preparePortrait();
+
+});
+
+sourcePhoto.addEventListener("error",function() {
+
+    errorBox.textContent =
+        "Photo not found. Check Bandriya.jpg filename.";
+
+});
+
+if(sourcePhoto.complete && sourcePhoto.naturalWidth>0) {
+
+    photoLoaded = true;
+
+}
+
+/* RESIZE */
+
+function resizeAll() {
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    setCanvasSize(ambientCanvas,ambientContext);
+    setCanvasSize(particleCanvas,particleContext);
+    setPortraitSize();
+
+    createStars();
+    createDriftingCode();
+
+    if(photoLoaded) {
+        preparePortrait();
+    }
+}
+
+window.addEventListener("resize",resizeAll);
+
+/* START */
+
+resizeAll();
+
+if(photoLoaded) {
+    preparePortrait();
+}
+
+requestAnimationFrame(animate);
+
+</script>
+
+</body>
 </html>
